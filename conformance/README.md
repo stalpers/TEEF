@@ -107,4 +107,12 @@ python conformance/tools/build_archives.py
 
 The script uses only the Python standard library. Its output is deterministic, so rebuilding unchanged cases produces identical files.
 
+Signed and encrypted cases (`valid-signed-package`, `valid-encrypted-*`, `sig-*`) are defined in `tools/build_sig_cases.py`, which also writes their `case.json` files. Add the case to `SIG_CASES` and `CASE_META` in the script, then rebuild:
+
+```text
+python conformance/tools/build_sig_cases.py
+```
+
+The script needs `joserfc` (see `tools/requirements.txt`) and signs and encrypts with the test keys in `keys/`. PS256 and RSA-OAEP are randomised, so every rebuild produces different but equally valid bytes. The outputs are committed, and you only need to rebuild when a case changes. Context paths in these `case.json` files point to `../../keys/`.
+
 Files in this folder are stored byte-for-byte. Do not let an editor or Git change their line endings or encoding: digests in the manifests depend on the exact bytes.

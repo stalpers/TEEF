@@ -1,0 +1,12 @@
+{
+  "description": "A ZIP package with a detached JWS over the manifest, signed by a trusted publisher key.",
+  "input": "package.zip",
+  "context": {
+    "trustedKeys": "../../keys/trusted-publishers.jwks"
+  },
+  "expected": {
+    "result": "valid",
+    "errors": [],
+    "warnings": []
+  }
+}

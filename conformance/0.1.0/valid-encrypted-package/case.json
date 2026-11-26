@@ -1,0 +1,13 @@
+{
+  "description": "An unsigned ZIP package wrapped in a compact JWE for the recipient.",
+  "input": "package.jwe",
+  "context": {
+    "decryptionKey": "../../keys/recipient-encryption.pem",
+    "decryptionKeyId": "example-recipient-enc-1"
+  },
+  "expected": {
+    "result": "valid",
+    "errors": [],
+    "warnings": []
+  }
+}

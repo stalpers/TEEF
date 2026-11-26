@@ -1,0 +1,14 @@
+{
+  "description": "The manifest.jws protected header has no kid.",
+  "input": "package.zip",
+  "context": {
+    "trustedKeys": "../../keys/trusted-publishers.jwks"
+  },
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-SIG-07"
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "description": "The manifest.jws keeps the payload segment instead of being detached.",
+  "input": "package.zip",
+  "context": {
+    "trustedKeys": "../../keys/trusted-publishers.jwks"
+  },
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-SIG-06"
+    ],
+    "warnings": []
+  }
+}

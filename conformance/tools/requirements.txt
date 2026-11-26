@@ -1,2 +1,4 @@
 joserfc>=1.8
 jsonschema>=4.18
+rfc3986-validator
+rfc3339-validator

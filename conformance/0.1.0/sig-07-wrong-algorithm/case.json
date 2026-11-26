@@ -1,0 +1,14 @@
+{
+  "description": "The manifest.jws is signed with RS256 instead of PS256.",
+  "input": "package.zip",
+  "context": {
+    "trustedKeys": "../../keys/trusted-publishers.jwks"
+  },
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-SIG-07"
+    ],
+    "warnings": []
+  }
+}

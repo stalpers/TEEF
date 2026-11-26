@@ -1,0 +1,14 @@
+{
+  "description": "The manifest.jws is signed with a key that is not in the trusted publisher keys.",
+  "input": "package.zip",
+  "context": {
+    "trustedKeys": "../../keys/trusted-publishers.jwks"
+  },
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-SIG-08"
+    ],
+    "warnings": []
+  }
+}

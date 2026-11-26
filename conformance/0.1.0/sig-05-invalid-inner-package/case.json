@@ -1,0 +1,15 @@
+{
+  "description": "The JWE decrypts to a ZIP package in which a declared file does not match its digest.",
+  "input": "package.jwe",
+  "context": {
+    "decryptionKey": "../../keys/recipient-encryption.pem",
+    "decryptionKeyId": "example-recipient-enc-1"
+  },
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-EV-11"
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "description": "The recipient requires a signature, but the package has no manifest.jws.",
+  "input": "package.zip",
+  "context": {
+    "trustedKeys": "../../keys/trusted-publishers.jwks",
+    "requireSignature": true
+  },
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-SIG-13"
+    ],
+    "warnings": []
+  }
+}

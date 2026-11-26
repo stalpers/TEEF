@@ -1,0 +1,15 @@
+{
+  "description": "The JWE protected header names enc A128GCM instead of A256GCM.",
+  "input": "package.jwe",
+  "context": {
+    "decryptionKey": "../../keys/recipient-encryption.pem",
+    "decryptionKeyId": "example-recipient-enc-1"
+  },
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-SIG-03"
+    ],
+    "warnings": []
+  }
+}

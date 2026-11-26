@@ -336,6 +336,8 @@ These draft bindings protect package bytes while keeping the payload schema inde
 - **TEEF-SIG-06** `manifest.jws` MUST be a detached compact JWS over the exact `manifest.json` bytes, using standard Base64url payload encoding, with the payload segment left empty in the stored JWS.
 - **TEEF-SIG-07** The JWS protected header MUST carry `alg: PS256` and `kid`.
 - **TEEF-SIG-08** The recipient MUST resolve `kid` only through its trusted publisher key configuration.
+
+*Note:* A recipient that cannot resolve `kid` cannot verify the signature; it reports this under TEEF-SIG-08.
 - **TEEF-SIG-09** `manifest.tst` MUST be a DER-encoded RFC 3161 `TimeStampToken` with a SHA-256 message imprint over the exact `manifest.json` bytes.
 - **TEEF-SIG-10** The recipient MUST verify the timestamp's imprint, the token signature, and that the timestamp authority is trusted.
 - **TEEF-SIG-11** Parties MUST use separate keys for signing and encryption. The parties define key rotation and revocation.
@@ -362,9 +364,9 @@ These draft bindings protect package bytes while keeping the payload schema inde
 | TEEF-PKG-07 | A package contains questionnaires, evidence, or both | both | schema |
 | TEEF-SIG-01 | Assemble the ZIP before encryption | publisher | no |
 | TEEF-SIG-02 | Encrypt as a compact JWE for one recipient | publisher | no |
-| TEEF-SIG-03 | JWE protected header values | both | no |
-| TEEF-SIG-04 | Decrypt and authenticate before opening the ZIP | recipient | no |
-| TEEF-SIG-05 | Validate the decrypted package | recipient | no |
+| TEEF-SIG-03 | JWE protected header values | both | yes |
+| TEEF-SIG-04 | Decrypt and authenticate before opening the ZIP | recipient | yes |
+| TEEF-SIG-05 | Validate the decrypted package | recipient | yes |
 | TEEF-SCHEMA-01 | Validate the manifest against the schema with format assertions | recipient | yes |
 | TEEF-SCHEMA-02 | Report an unsupported schema version | recipient | yes |
 | TEEF-ID-01 | Assign a new package ID per snapshot and never reuse it | publisher | no |
@@ -459,12 +461,12 @@ These draft bindings protect package bytes while keeping the payload schema inde
 | TEEF-DIST-02 | Use access-controlled references for restricted material | publisher | no |
 | TEEF-DIST-03 | Apply distribution and retention policy | recipient | no |
 | TEEF-DIST-04 | Retain the snapshot and verification result | recipient | no |
-| TEEF-SIG-06 | Detached JWS over the exact manifest bytes | both | no |
-| TEEF-SIG-07 | JWS header values | both | no |
-| TEEF-SIG-08 | Resolve the signing key through trusted configuration | recipient | no |
+| TEEF-SIG-06 | Detached JWS over the exact manifest bytes | both | yes |
+| TEEF-SIG-07 | JWS header values | both | yes |
+| TEEF-SIG-08 | Resolve the signing key through trusted configuration | recipient | yes |
 | TEEF-SIG-09 | RFC 3161 token over the exact manifest bytes | both | no |
 | TEEF-SIG-10 | Verify the timestamp token | recipient | no |
 | TEEF-SIG-11 | Separate signing and encryption keys | both | no |
-| TEEF-SIG-12 | Reject invalid proofs | recipient | no |
-| TEEF-SIG-13 | Reject a package missing a required proof | recipient | no |
+| TEEF-SIG-12 | Reject invalid proofs | recipient | yes |
+| TEEF-SIG-13 | Reject a package missing a required proof | recipient | yes |
 | TEEF-SIG-14 | Archive material for later verification | recipient | no |

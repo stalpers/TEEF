@@ -1,0 +1,15 @@
+{
+  "description": "A signed ZIP package wrapped in a compact JWE, where the recipient requires a signature.",
+  "input": "package.jwe",
+  "context": {
+    "decryptionKey": "../../keys/recipient-encryption.pem",
+    "decryptionKeyId": "example-recipient-enc-1",
+    "trustedKeys": "../../keys/trusted-publishers.jwks",
+    "requireSignature": true
+  },
+  "expected": {
+    "result": "valid",
+    "errors": [],
+    "warnings": []
+  }
+}

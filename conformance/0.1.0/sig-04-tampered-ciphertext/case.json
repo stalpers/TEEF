@@ -1,0 +1,15 @@
+{
+  "description": "One ciphertext character of the JWE was changed, so authentication fails.",
+  "input": "package.jwe",
+  "context": {
+    "decryptionKey": "../../keys/recipient-encryption.pem",
+    "decryptionKeyId": "example-recipient-enc-1"
+  },
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-SIG-04"
+    ],
+    "warnings": []
+  }
+}
