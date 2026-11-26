@@ -7,10 +7,11 @@
   "required": ["description", "input", "expected"],
   "properties": {
     "description": { "type": "string", "pattern": "\\S" },
-    "input": { "enum": ["package", "package.zip"] },
+    "input": { "enum": ["package", "package.zip", "package.jwe"] },
     "context": {
       "type": "object",
       "additionalProperties": false,
+      "dependentRequired": { "decryptionKey": ["decryptionKeyId"] },
       "properties": {
         "previousPackages": {
           "type": "array",
@@ -28,6 +29,10 @@
             "maxExpandedBytes": { "type": "integer", "minimum": 1 }
           }
         },
+        "trustedKeys": { "type": "string", "pattern": "\\S" },
+        "decryptionKey": { "type": "string", "pattern": "\\S" },
+        "decryptionKeyId": { "type": "string", "pattern": "\\S" },
+        "requireSignature": { "type": "boolean" },
         "intakeDate": { "type": "string", "format": "date" },
         "knownQuestionnaires": {
           "type": "array",

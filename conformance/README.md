@@ -16,8 +16,11 @@ The suite contains no validator. Implementations bring their own and run every c
 conformance/
   README.md
   case.schema.json          # JSON Schema for case.json
+  keys/                     # test keys for signing and encryption cases
   tools/
     build_archives.py       # builds the ZIP archive cases
+    build_sig_cases.py      # generates the test keys
+    requirements.txt        # joserfc, jsonschema
   0.1.0/                    # cases for schema version 0.1.0
     <case>/
       case.json             # description, input, context, expected result
@@ -50,10 +53,14 @@ Folder names follow three patterns:
 | Field | Meaning |
 |---|---|
 | `description` | What the case tests. |
-| `input` | `package` for the `package/` folder, or `package.zip` for the archive. |
+| `input` | `package` for the `package/` folder, `package.zip` for the archive, or `package.jwe` for an encrypted package. |
 | `context` | Optional. What a recipient would know from outside the package. |
 | `context.previousPackages` | Paths, relative to the case folder, to manifests the recipient has already received. Used for `supersedes` checks and package ID reuse. |
 | `context.limits` | Archive limits the recipient applies: `maxArchiveBytes` (size of the ZIP file), `maxEntries` (number of entries), and `maxExpandedBytes` (total uncompressed size). Each case exceeds its limit whether or not the manifest entry is counted. |
+| `context.trustedKeys` | Path, relative to the case folder, to a JWKS file of the publisher keys the recipient trusts. |
+| `context.decryptionKey` | Path, relative to the case folder, to the PEM private key the recipient decrypts with. Requires `decryptionKeyId`. |
+| `context.decryptionKeyId` | The `kid` the recipient files `decryptionKey` under. |
+| `context.requireSignature` | When `true`, the recipient's policy requires a valid signature. |
 | `context.intakeDate` | The date the recipient takes the package in for review, used for expiry (`TEEF-DATE-05`). When this field is absent, use the package's `generatedAt` date, so results do not depend on the day the suite runs. |
 | `context.knownQuestionnaires` | Questionnaire `id` and `version` pairs the recipient knows. When this field is absent, the unknown-questionnaire check (`TEEF-ANS-12`) is not applied. |
 | `expected.result` | `valid`, `invalid`, or `any`. `any` is used where the specification lets the recipient choose, such as rejecting or quarantining a URI that carries a token. |

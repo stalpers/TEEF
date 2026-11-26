@@ -1,0 +1,11 @@
+{
+  "keys": [
+    {
+      "n": "wJp8BQ_b7oQXvDwl6Sti6LdR_GP9GEAu4UrY3ffjoWpEZnog74N8LG44LqcCBxhvOA_MvSCwhsLLh6Zzld6gTsqBoOgIEwGKe9uClCOCO0xCpaGFzpjYPTcMVGrYm7XIuwJxZggBYgZ6AOgfQXaDK0-VOls9o4ZpRsJnmEFa4K0WWK5G_oABv60ZGCtMXEojXtZ_-C6Ta7mdfiVaLmgqHFjoj76u1HhLjg3g3thPYJW75e1clPg6r4saW4sdHLy6ZpWeQHg72ZA0aiV1M4naCvQJ2Vo_hZuzg2RfABNeXnrr16u4yxwrdxFhoW1vXrR6s9GbdL9eXD6BkC_7ltcCG46F2SFtmgKu3eOYmzPonHgnOXAl7eLedGozNwf_rkiDk4n0AeAZJzYQTDf9pw5i1mNxJtDXOmtK40-OJ0BHSbjsnR-v8nQtCjLimDrdBkoWWIUtIRM69JjARrC0G9iwgVMo1Eb5Pfl9H5vp0LMAmv_lOuwN8PO7bsc8VDBr1Fan",
+      "e": "AQAB",
+      "kid": "example-publisher-sign-1",
+      "use": "sig",
+      "kty": "RSA"
+    }
+  ]
+}
