@@ -1,0 +1,11 @@
+{
+  "description": "The archive contains manifest.tst. Trusted timestamps are withdrawn (TEEF-SIG-09, TEEF-SIG-10), so the file is undeclared.",
+  "input": "package.zip",
+  "expected": {
+    "result": "invalid",
+    "errors": [
+      "TEEF-ARC-01"
+    ],
+    "warnings": []
+  }
+}

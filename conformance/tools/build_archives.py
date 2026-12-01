@@ -77,6 +77,11 @@ ARCHIVES = {
         Entry("manifest.json", MINIMAL),
         Entry("evidence/extra.txt", DATA),
     ],
+    # TEEF-ARC-01: manifest.tst is undeclared, since timestamps (TEEF-SIG-09, 10) are withdrawn.
+    "arc-01-timestamp-file": [
+        Entry("manifest.json", MINIMAL),
+        Entry("manifest.tst", b"\x30\x00"),
+    ],
     # TEEF-ARC-02: an entry escapes the archive through path traversal.
     "arc-02-path-traversal": [
         Entry("manifest.json", MINIMAL),

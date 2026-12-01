@@ -17,7 +17,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 Rationale, examples, and notes are non-normative.
 
-Each requirement carries a rule ID, such as `TEEF-REF-06`, so that implementations, test cases, and bug reports can cite it. IDs are never renumbered or reused. The [rule index](#rule-index) lists every rule. The [conformance suite](../conformance/README.md) tests the rules a recipient can check from package content.
+Each requirement carries a rule ID, such as `TEEF-REF-06`, so that implementations, test cases, and bug reports can cite it. IDs are never renumbered or reused; a withdrawn rule keeps its ID and is marked as withdrawn. The [rule index](#rule-index) lists every rule. The [conformance suite](../conformance/README.md) tests the rules a recipient can check from package content.
 
 - **TEEF-PKG-01** A requirement on package content binds the publisher. When a recipient detects that a package breaks a MUST or MUST NOT requirement on package content, it MUST reject the package, unless the rule says otherwise.
 
@@ -28,7 +28,6 @@ manifest.json
 evidence/                  # present when files are included
   subprocessors.json
 manifest.jws               # optional detached signature
-manifest.tst               # optional trusted timestamp
 ```
 
 - **TEEF-PKG-02** The manifest MUST be UTF-8 encoded JSON without a byte order mark.
@@ -36,21 +35,21 @@ manifest.tst               # optional trusted timestamp
 - **TEEF-PKG-04** When a package is exchanged as a single file, the publisher MUST use a ZIP archive with `manifest.json` at its root.
 - **TEEF-PKG-05** ZIP entries MUST use the same relative paths as the manifest.
 - The archive MAY include an `evidence/` directory entry.
-- A manifest that contains only inline text or external references MAY be exchanged by itself when no signature or timestamp files are needed.
+- A manifest that contains only inline text or external references MAY be exchanged by itself when no signature file is needed.
 
 *Rationale:* A single JSON file with Base64 attachments would simplify delivery while increasing payload size and putting every file inside the JSON document. Keeping files alongside the manifest preserves their original bytes and lets recipients hash or inspect them separately.
 
 ## Whole-package encryption
 
-A publisher MAY encrypt the entire ZIP, for example when the package contains an NDA-only SOC 2 report. Encryption protects the manifest, questionnaire answers, attachments, and any signature or timestamp files inside the archive.
+A publisher MAY encrypt the entire ZIP, for example when the package contains an NDA-only SOC 2 report. Encryption protects the manifest, questionnaire answers, attachments, and any signature file inside the archive.
 
 When a publisher encrypts a package:
 
-1. **TEEF-SIG-01** The publisher MUST assemble the ZIP, including the manifest, attachments, and any signature or timestamp files, before encryption.
+1. **TEEF-SIG-01** The publisher MUST assemble the ZIP, including the manifest, attachments, and any signature file, before encryption.
 2. **TEEF-SIG-02** The publisher MUST wrap the ZIP in a compact JWE for exactly one recipient, using the recipient's public encryption key obtained through an authenticated channel.
 3. **TEEF-SIG-03** The protected header MUST contain `alg: RSA-OAEP-256`, `enc: A256GCM`, `cty: application/zip`, and `kid`.
 4. **TEEF-SIG-04** The recipient MUST decrypt and authenticate the JWE with its private key before opening the ZIP.
-5. **TEEF-SIG-05** The recipient MUST then validate the manifest, attachment digests, and any inner signature or timestamp as described in [Validation and trust boundaries](#validation-and-trust-boundaries) and [Optional signature and timestamp](#optional-signature-and-timestamp).
+5. **TEEF-SIG-05** The recipient MUST then validate the manifest, attachment digests, and any inner signature as described in [Validation and trust boundaries](#validation-and-trust-boundaries) and [Optional signature](#optional-signature).
 
 [JWE compact serialization](https://www.rfc-editor.org/rfc/rfc7516.html#section-7.1), [JOSE algorithms](https://www.rfc-editor.org/rfc/rfc7518)
 
@@ -301,7 +300,7 @@ The recipient validates the manifest against the schema (TEEF-SCHEMA-01), reject
 **Attachments and archives**
 
 - **TEEF-EV-11** The recipient MUST verify that each declared file exists at its declared path and matches its declared digest, and MUST reject the package otherwise.
-- **TEEF-ARC-01** The recipient MUST reject a package containing files that the manifest does not declare, other than `manifest.jws`, `manifest.tst`, and an `evidence/` directory entry.
+- **TEEF-ARC-01** The recipient MUST reject a package containing files that the manifest does not declare, other than `manifest.jws` and an `evidence/` directory entry.
 - **TEEF-ARC-02** The recipient MUST reject archive entries that use absolute paths or path traversal.
 - **TEEF-ARC-03** The recipient MUST reject archive entries that use reserved device filenames, such as `CON`, `NUL`, or `COM1`, with or without an extension.
 - **TEEF-ARC-04** The recipient MUST reject archive entries that are symbolic or hard links.
@@ -324,34 +323,32 @@ The recipient validates the manifest against the schema (TEEF-SCHEMA-01), reject
 - **TEEF-DIST-03** The recipient SHOULD apply its distribution and retention policy to both the manifest and the files.
 - **TEEF-DIST-04** The recipient SHOULD retain the received snapshot and its verification result according to its evidence policy.
 
-## Optional signature and timestamp
+## Optional signature
 
-These draft bindings protect package bytes while keeping the payload schema independent of cryptographic tooling. A signature and a timestamp are each OPTIONAL for the publisher. The recipient's policy determines which of them are REQUIRED for a given exchange.
+This draft binding protects package bytes while keeping the payload schema independent of cryptographic tooling. A signature is OPTIONAL for the publisher. The recipient's policy determines whether it is REQUIRED for a given exchange.
 
 | Control | Binding |
 |---|---|
 | **Public-key signature** | `manifest.jws` is a detached compact JWS over the exact `manifest.json` bytes. After digest verification, the signature binds the manifest and its declared file bytes. |
-| **Trusted timestamp** | `manifest.tst` is an RFC 3161 `TimeStampToken` over the exact `manifest.json` bytes. The token establishes an upper bound on when those bytes existed. |
 
 - **TEEF-SIG-06** `manifest.jws` MUST be a detached compact JWS over the exact `manifest.json` bytes, using standard Base64url payload encoding, with the payload segment left empty in the stored JWS.
 - **TEEF-SIG-07** The JWS protected header MUST carry `alg: PS256` and `kid`.
 - **TEEF-SIG-08** The recipient MUST resolve `kid` only through its trusted publisher key configuration.
 
   *Note:* A recipient that cannot resolve `kid` cannot verify the signature; it reports this under TEEF-SIG-08.
-- **TEEF-SIG-09** `manifest.tst` MUST be a DER-encoded RFC 3161 `TimeStampToken` with a SHA-256 message imprint over the exact `manifest.json` bytes.
-- **TEEF-SIG-10** The recipient MUST verify the timestamp's imprint, the token signature, and that the timestamp authority is trusted.
+- **TEEF-SIG-09**, **TEEF-SIG-10** Withdrawn. Earlier drafts defined an RFC 3161 trusted timestamp in `manifest.tst`. This draft has no timestamp binding, so a `manifest.tst` file is an undeclared file under TEEF-ARC-01.
 - **TEEF-SIG-11** Parties MUST use separate keys for signing and encryption. The parties define key rotation and revocation.
-- **TEEF-SIG-12** The recipient MUST reject a package containing an invalid signature or timestamp, whether or not its policy requires that proof.
+- **TEEF-SIG-12** The recipient MUST reject a package containing an invalid signature, whether or not its policy requires that proof.
 - **TEEF-SIG-13** The recipient MUST reject a package that lacks a proof its policy requires.
 - **TEEF-SIG-14** When later verification is required, the recipient SHOULD archive the exact manifest bytes, the attachments, and the relevant trust material.
 
 *Note:* A JWS created by the publisher attests to what the publisher released. It does not vouch for third-party artefacts. The recipient remains responsible for evaluating issuers, scope, freshness, and sufficiency.
 
-[JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339), [JWS](https://www.rfc-editor.org/rfc/rfc7515), [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161)
+[JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339), [JWS](https://www.rfc-editor.org/rfc/rfc7515)
 
 ## Rule index
 
-`Role` names who the rule binds. `Tested` is `yes` when the [conformance suite](../conformance/README.md) has cases for the rule, `schema` when the JSON Schema enforces it and cases report TEEF-SCHEMA-01, and `no` when a package cannot show whether the rule was followed.
+`Role` names who the rule binds. `Tested` is `yes` when the [conformance suite](../conformance/README.md) has cases for the rule, `schema` when the JSON Schema enforces it and cases report TEEF-SCHEMA-01, and `no` when a package cannot show whether the rule was followed. A withdrawn rule has the role `none`.
 
 | ID | Rule | Role | Tested |
 |---|---|---|---|
@@ -464,8 +461,8 @@ These draft bindings protect package bytes while keeping the payload schema inde
 | TEEF-SIG-06 | Detached JWS over the exact manifest bytes | both | yes |
 | TEEF-SIG-07 | JWS header values | both | yes |
 | TEEF-SIG-08 | Resolve the signing key through trusted configuration | recipient | yes |
-| TEEF-SIG-09 | RFC 3161 token over the exact manifest bytes | both | no |
-| TEEF-SIG-10 | Verify the timestamp token | recipient | no |
+| TEEF-SIG-09 | Withdrawn: trusted timestamp token | none | no |
+| TEEF-SIG-10 | Withdrawn: verify the timestamp token | none | no |
 | TEEF-SIG-11 | Separate signing and encryption keys | both | no |
 | TEEF-SIG-12 | Reject invalid proofs | recipient | yes |
 | TEEF-SIG-13 | Reject a package missing a required proof | recipient | yes |

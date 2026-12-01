@@ -21,7 +21,7 @@ The manifest identifies the supplier, the assessed legal entity and service, and
 - **Questionnaire responses**, keyed by questionnaire URI, version and question ID. Buyers keep their own questionnaires. Answers can be mapped to other questionnaires or control frameworks, so an approved answer can be reused.
 - **Evidence** such as certificates, assurance reports, bridge letters, penetration tests, policies and subprocessor lists, with issuer, scope, validity and coverage.
 - **Structured details** for SOC 2 and similar reports (opinion, exceptions, carve-outs, user entity controls) and for certificates (standard, certificate number, accreditation, last audit, register link).
-- **Integrity and security bindings**: SHA-256 digests of files, an optional detached signature and trusted timestamp, and optional whole-package encryption.
+- **Integrity and security bindings**: SHA-256 digests of files, an optional detached signature, and optional whole-package encryption.
 
 See the [example package](docs/examples/supplier-package/manifest.json) for a complete manifest.
 
