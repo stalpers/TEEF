@@ -7,3 +7,4 @@ __pycache__/
 
 # Internal design and plan notes, kept local
 design/
+.superpowers
