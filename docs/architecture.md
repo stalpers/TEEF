@@ -337,7 +337,7 @@ These draft bindings protect package bytes while keeping the payload schema inde
 - **TEEF-SIG-07** The JWS protected header MUST carry `alg: PS256` and `kid`.
 - **TEEF-SIG-08** The recipient MUST resolve `kid` only through its trusted publisher key configuration.
 
-*Note:* A recipient that cannot resolve `kid` cannot verify the signature; it reports this under TEEF-SIG-08.
+  *Note:* A recipient that cannot resolve `kid` cannot verify the signature; it reports this under TEEF-SIG-08.
 - **TEEF-SIG-09** `manifest.tst` MUST be a DER-encoded RFC 3161 `TimeStampToken` with a SHA-256 message imprint over the exact `manifest.json` bytes.
 - **TEEF-SIG-10** The recipient MUST verify the timestamp's imprint, the token signature, and that the timestamp authority is trusted.
 - **TEEF-SIG-11** Parties MUST use separate keys for signing and encryption. The parties define key rotation and revocation.

@@ -19,7 +19,7 @@ conformance/
   keys/                     # test keys for signing and encryption cases
   tools/
     build_archives.py       # builds the ZIP archive cases
-    build_sig_cases.py      # generates the test keys
+    build_sig_cases.py      # generates the test keys (--new-keys) and builds the SIG cases
     requirements.txt        # joserfc, jsonschema
   0.1.0/                    # cases for schema version 0.1.0
     <case>/
@@ -78,6 +78,8 @@ An implementation passes a case when:
 3. on a `valid` case, it reports no errors
 
 It may report additional IDs, because one defect can trigger more than one finding. It may also report extra warnings on valid cases, because a recipient can apply stricter review policy than the specification requires.
+
+A signed case without `context.trustedKeys` cannot have its signature verified. Such a case expects whatever the implementation reports for a proof it could not verify. No SIG case relies on this.
 
 ## Errors and warnings
 
